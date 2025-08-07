@@ -28,7 +28,6 @@ export const TodoFilter: React.FC<PostFilterProps> = ({
   onCategoryChange,
   onTagChange,
   categories,
-  // tags,
 }) => {
   return (
     <div className="flex flex-col md:flex-row gap-4">
@@ -36,7 +35,7 @@ export const TodoFilter: React.FC<PostFilterProps> = ({
         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
         <Input
           type="text"
-          placeholder="Search..."
+          placeholder="Search by title"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           className="pl-10"

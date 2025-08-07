@@ -15,7 +15,7 @@ const ProtectedRoute = () => {
   return (
     <>
       <Header />
-      <div className="max-w-[1200px] mx-auto lg: my-4 flex flex-col lg:flex-row justify-between items-start lg:items-center lg:mt-8 gap-4">
+      <div className="max-w-[1200px] mx-auto lg:my-4 flex flex-col lg:flex-row justify-between items-start lg:items-center lg:mt-8 gap-4 px-4">
         <Outlet />
       </div>
     </>

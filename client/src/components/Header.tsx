@@ -1,7 +1,8 @@
 'use client';
 
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,32 +13,51 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Menu } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { isAuthenticated, logout, user } = useAuth();
- 
+    const location = useLocation();
+    const pathname = location.pathname;
 
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
   const toggleMobileMenu = () => setMobileMenuOpen((prev) => !prev);
 
   return (
-    <nav className="sticky top-0 z-50 bg-background-transparent p-4 h-[80px] backdrop-blur-md">
+    <nav className={`sticky top-0 z-10 bg-background-transparent p-4 h-[80px] backdrop-blur-md ${mobileMenuOpen && 'bg-black'}`}>
       <div className="max-w-7xl mx-auto flex items-center justify-between w-full">
         <div className="flex-1">
-          <Link to="/" className="text-xl font-semibold">
+          <Link to="/" className={`text-xl font-semibold `}>
             ToDo's
           </Link>
         </div>
 
         <div className="hidden md:flex flex-1 justify-center gap-8 items-center">
-          <Link to="/home" className="text-muted-foreground hover:text-primary">
+          <Link
+            to="/home"
+            className={`text-muted-foreground hover:text-primary ${
+              pathname === '/home' && 'text-white'
+            }`}
+          >
             Home
           </Link>
           <Link
             to="/about"
-            className="text-muted-foreground hover:text-primary"
+            className={`text-muted-foreground hover:text-primary ${
+              pathname === '/about' && 'text-white'
+            }`}
           >
             About
           </Link>
@@ -71,36 +91,53 @@ export default function Header() {
         </div>
       </div>
 
-      {mobileMenuOpen && (
-        <div className="md:hidden mt-2 space-y-2 px-4">
-          <Link
-            to="/home"
-            className="block text-muted-foreground hover:text-primary"
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ y: -20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -20, opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="md:hidden mt-2 space-y-4 px-6 py-6 bg-black h-screen w-full shadow-xl z-60 rounded-b-xl"
           >
-            Home
-          </Link>
-          <Link
-            to="/about"
-            className="block text-muted-foreground hover:text-primary"
-          >
-            About
-          </Link>
+            <nav className="flex flex-col gap-4 text-lg">
+              <Link
+                to="/home"
+                className={`transition-colors text-muted-foreground hover:text-primary font-medium ${pathname === '/home' && 'text-white'}`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Home
+              </Link>
+              <Link
+                to="/about"
+                className={`transition-colors text-muted-foreground hover:text-primary font-medium ${pathname === '/about' && 'text-white'}`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                About
+              </Link>
 
-          {isAuthenticated ? (
-            <Button
-              variant="outline"
-              className="w-full bg-transparent"
-              onClick={logout}
-            >
-              Logout
-            </Button>
-          ) : (
-            <Button variant="outline" className="w-full" asChild>
-              <Link to="/login">Login</Link>
-            </Button>
-          )}
-        </div>
-      )}
+              {isAuthenticated ? (
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => {
+                    logout();
+                    setMobileMenuOpen(false);
+                  }}
+                >
+                  Logout
+                </Button>
+              ) : (
+                <Button variant="outline" className="w-full" asChild>
+                  <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
+                    Login
+                  </Link>
+                </Button>
+              )}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }
