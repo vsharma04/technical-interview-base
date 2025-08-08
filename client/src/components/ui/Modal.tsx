@@ -43,7 +43,7 @@ export const Modal = ({
           <DialogTitle className='mt-4'>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
-        <div className="mt-4">{children}</div>
+        <div>{children}</div>
       </DialogContent>
     </Dialog>
   );

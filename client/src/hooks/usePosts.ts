@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import { useState, useMemo } from 'react';
 import { dummyCategories, dummyTags } from '@/lib/constants';
-import { IPostCardProps, Post } from '@/components/PostCard';
+import { IPostCardProps, Post } from '@/components/TodoCard';
 
 const fetchPosts = async () => {
     const res = await axios.get('https://jsonplaceholder.typicode.com/posts')

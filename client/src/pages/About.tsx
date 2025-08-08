@@ -7,7 +7,8 @@ const AboutPage = () => {
         <p>
           This is a simple Todo Management System built using React and
           TailwindCSS. It includes basic authentication, which stores user
-          information in the browser's <code>localStorage</code>.
+          information in the browser's <code>localStorage</code>. You can create
+          your todos and and filter those todos by the title, category and tags.
         </p>
 
         <section>
@@ -15,16 +16,16 @@ const AboutPage = () => {
             👤 User Authentication
           </h2>
           <p>
-            When a user signs up, their information is stored in{' '}
+            When a user register, their information is stored in{' '}
             <code>localStorage</code> in the following format:
           </p>
 
           <div className="overflow-x-auto">
             <pre className="bg-black border-2 text-sm p-4 my-2 rounded-md min-w-full whitespace-pre-wrap">
               {`{
-  "test@example.com": {
-    "username": "JohnDoe",
-    "password": "securepassword123"
+  "vishal@gmail.com": {
+    "username": "Vishal Sharma",
+    "password": "123456"
   }
 }`}
             </pre>
@@ -50,14 +51,16 @@ const AboutPage = () => {
             <li>Clone the repository:</li>
             <div className="overflow-x-auto">
               <pre className="bg-black border-2 text-sm p-3 rounded-md min-w-full whitespace-pre-wrap">
-                git clone https://github.com/your-username/your-project.git
+                git clone
+                https://github.com/Stratex-Aus/technical-interview-base
               </pre>
             </div>
 
             <li>Navigate to the project directory:</li>
             <div className="overflow-x-auto">
               <pre className="bg-black border-2 text-sm p-3 rounded-md min-w-full whitespace-pre-wrap">
-                cd your-project
+                cd your-project <br />
+                cd client
               </pre>
             </div>
 
@@ -90,10 +93,6 @@ const AboutPage = () => {
               in your browser to see the app.
             </li>
           </ol>
-
-          <p className="mt-4 text-sm text-muted-foreground">
-            Note: This project is intended for educational purposes only.
-          </p>
         </section>
       </div>
     </div>

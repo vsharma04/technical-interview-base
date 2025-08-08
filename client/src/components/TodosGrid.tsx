@@ -1,11 +1,11 @@
-import PostCard, { IPostCardProps } from '@/components/PostCard';
+import PostCard, { IPostCardProps } from '@/components/TodoCard';
 
 interface Props {
   posts: IPostCardProps['post'][];
   onPostClick: (post: IPostCardProps['post']) => void;
 }
 
-const PostGrid = ({ posts, onPostClick }: Props) => {
+const TodosGrid = ({ posts, onPostClick }: Props) => {
   if (posts.length === 0) {
     return (
       <div className="relative col-span-1 sm:col-span-2 lg:col-span-3 text-center text-muted-foreground border border-dashed border-gray-300 py-10 rounded-md">
@@ -15,7 +15,7 @@ const PostGrid = ({ posts, onPostClick }: Props) => {
   }
 
   return (
-    <div className="-z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-4 lg:p-0">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-4 lg:p-0">
       {posts.slice(-15).map((post) => (
         <PostCard
           key={crypto.randomUUID()}
@@ -27,4 +27,4 @@ const PostGrid = ({ posts, onPostClick }: Props) => {
   );
 };
 
-export default PostGrid;
+export default TodosGrid;

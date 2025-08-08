@@ -8,6 +8,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Search } from 'lucide-react';
+import { dummyCategories } from '@/lib/constants';
 
 interface PostFilterProps {
   search: string;
@@ -16,7 +17,7 @@ interface PostFilterProps {
   onSearchChange: (value: string) => void;
   onCategoryChange: (value: string) => void;
   onTagChange: (value: string) => void;
-  categories: string[];
+  categories: typeof dummyCategories;
   tags: string[];
 }
 

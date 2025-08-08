@@ -36,7 +36,7 @@ export default function Header() {
   const toggleMobileMenu = () => setMobileMenuOpen((prev) => !prev);
 
   return (
-    <nav className={`sticky top-0 z-10 bg-background-transparent p-4 h-[80px] backdrop-blur-md ${mobileMenuOpen && 'bg-black'}`}>
+    <nav className={`sticky top-0 z-50 bg-background-transparent p-4 h-[80px] backdrop-blur-md ${mobileMenuOpen && 'bg-black'}`}>
       <div className="max-w-7xl mx-auto flex items-center justify-between w-full">
         <div className="flex-1">
           <Link to="/" className={`text-xl font-semibold `}>
@@ -118,7 +118,6 @@ export default function Header() {
 
               {isAuthenticated ? (
                 <Button
-                  variant="outline"
                   className="w-full"
                   onClick={() => {
                     logout();

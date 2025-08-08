@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { TodoFilter } from '@/components/TodoFilter';
 import { Modal } from '@/components/ui/Modal';
 import { TodoCreateForm } from '@/components/TodoForm';
-import PostGrid from '@/components/PostGrid';
-import PostDetailModal from '@/components/PostDetailModal';
+import TodosGrid from '@/components/TodosGrid';
+import TodoDetailModal from '@/components/TodoDetailModal';
 import { dummyCategories, dummyTags } from '@/lib/constants';
 
 const HomePage = () => {
@@ -44,7 +44,7 @@ const HomePage = () => {
 
   return (
     <>
-      <div className="md:hidden flex justify-between sticky top-[70px] backdrop-blur-md py-4 w-full z-9">
+      <div className="md:hidden flex justify-between sticky top-[70px] backdrop-blur-md py-4 w-full z-40">
         <div>
           <Button
             onClick={() => setIsFilterOpen(true)}
@@ -80,7 +80,7 @@ const HomePage = () => {
         </div>
       </div>
       <div className="flex flex-col w-full">
-        <div className="hidden md:flex flex-col sm:flex-row gap-4 justify-between sticky top-[50px] z-40 backdrop-blur-lg py-4 sm:py-8">
+        <div className="hidden md:flex flex-col sm:flex-row gap-4 justify-between sticky top-[50px] backdrop-blur-lg py-4 sm:py-8 z-40">
           <div className="w-full sm:basis-[80%]">
             <TodoFilter
               search={search}
@@ -103,7 +103,7 @@ const HomePage = () => {
           </div>
         </div>
 
-        <PostGrid posts={filteredPosts} onPostClick={setSelectedPost} />
+        <TodosGrid posts={filteredPosts} onPostClick={setSelectedPost} />
 
         <Modal
           title="Create a New Todo"
@@ -120,7 +120,7 @@ const HomePage = () => {
           />
         </Modal>
 
-        <PostDetailModal
+        <TodoDetailModal
           post={selectedPost}
           onClose={() => setSelectedPost(null)}
         />
